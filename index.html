@@ -1,0 +1,23 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parallax Scroll Experience</title>
+  <meta name="description" content="A scroll-driven parallax experience with layered photography." />
+</head>
+<body>
+  <div id="root"></div>
+  <script>
+    // Dark-first theme, restored before first paint to avoid a flash.
+    // The Magic UI theme toggler flips html.dark and persists "theme".
+    (function () {
+      var stored = null;
+      try { stored = localStorage.getItem("theme"); } catch (e) {}
+      var dark = stored ? stored === "dark" : true;
+      document.documentElement.classList.toggle("dark", dark);
+    })();
+  </script>
+  <script type="module" src="/src/main.jsx"></script>
+</body>
+</html>
