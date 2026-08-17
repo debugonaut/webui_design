@@ -1,7 +1,7 @@
 import { useRef } from "react";
 import { motion, useScroll, useTransform } from "framer-motion";
 import SectionHead from "./SectionHead.jsx";
-import { IMAGES, CAPTIONS } from "../images.js";
+import { PHIL_CARDS } from "../images.js";
 
 /* 01 — Sticky Stack (alternating throws).
    One card is visible at a time. The first scroll band throws it cleanly
@@ -14,9 +14,9 @@ import { IMAGES, CAPTIONS } from "../images.js";
 const THROW = (t) => 1 - Math.pow(1 - t, 4);
 
 const CARDS = [
-  { img: IMAGES.stack1, cap: CAPTIONS.stack1, dir: 1 },
-  { img: IMAGES.stack2, cap: CAPTIONS.stack2, dir: -1 },
-  { img: IMAGES.stack3, cap: CAPTIONS.stack3, dir: 0 },
+  { img: PHIL_CARDS[0].img, cap: PHIL_CARDS[0].cap, dir: 1 },
+  { img: PHIL_CARDS[1].img, cap: PHIL_CARDS[1].cap, dir: -1 },
+  { img: PHIL_CARDS[2].img, cap: PHIL_CARDS[2].cap, dir: 0 },
 ];
 
 function ThrownCard({ card, progress, index }) {
@@ -98,11 +98,11 @@ export default function StackSection() {
   const { scrollYProgress } = useScroll({ target: ref, offset: ["start start", "end end"] });
 
   return (
-    <section className="stack" id="sec-stack" ref={ref}>
+    <section className="stack" id="sec-philosophy" ref={ref}>
       <SectionHead
-        num="01 — Sticky Stack"
-        title={<>Cards that get <em>thrown</em> aside</>}
-        sub="Each scroll throws the card cleanly off to the side — right, then left — until only the last one is left standing."
+        num="01 — The Philosophy"
+        title={<>We do not sell plots. We compose <em>places</em>, then stay to run them</>}
+        sub="Aaroha began with a single question that most developers never ask — what happens on the land after the sale? Fifteen years later, the answer is the whole business."
       />
       <div className="stack-sticky">
         <div className="stack-cards">

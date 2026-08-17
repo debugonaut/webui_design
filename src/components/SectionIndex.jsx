@@ -2,15 +2,14 @@ import { useEffect, useState } from "react";
 import { scrollToSection } from "../lenis.js";
 
 const SECTIONS = [
-  { id: "sec-stack", n: "01", label: "Stack" },
-  { id: "sec-zoom", n: "02", label: "Zoom" },
-  { id: "sec-scene", n: "03", label: "Depth" },
-  { id: "sec-story", n: "04", label: "Story" },
-  { id: "sec-deck", n: "05", label: "Deck" },
-  { id: "sec-horizontal", n: "06", label: "Carousel" },
+  { id: "sec-philosophy", n: "01", label: "Philosophy" },
+  { id: "sec-selling", n: "02", label: "Selling" },
+  { id: "sec-investment", n: "03", label: "Investment" },
+  { id: "sec-standard", n: "04", label: "Standard" },
+  { id: "sec-collection", n: "05", label: "Collection" },
+  { id: "sec-gallery", n: "06", label: "Gallery" },
   { id: "sec-moments", n: "07", label: "Moments" },
-  { id: "sec-lanyard", n: "08", label: "Lanyard" },
-  { id: "sec-notes", n: "09", label: "Notes" },
+  { id: "sec-ownership", n: "08", label: "Ownership" },
 ];
 
 export default function SectionIndex() {

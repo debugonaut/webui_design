@@ -2,16 +2,9 @@ import { useEffect, useRef, useState } from "react";
 import useEmblaCarousel from "embla-carousel-react";
 import { motion, useMotionValueEvent, useScroll } from "framer-motion";
 import SectionHead from "./SectionHead.jsx";
-import { IMAGES, CAPTIONS } from "../images.js";
+import { GALLERY } from "../data.js";
 
-const SLIDES = [
-  { img: IMAGES.h1, cap: CAPTIONS.h1 },
-  { img: IMAGES.h2, cap: CAPTIONS.h2 },
-  { img: IMAGES.h3, cap: CAPTIONS.h3 },
-  { img: IMAGES.h4, cap: CAPTIONS.h4 },
-  { img: IMAGES.h5, cap: CAPTIONS.h5 },
-  { img: IMAGES.h6, cap: CAPTIONS.h6 },
-];
+const SLIDES = GALLERY.map((g) => ({ img: g.image, cap: g.caption }));
 
 export default function CarouselSection() {
   const sectionRef = useRef(null);
@@ -50,11 +43,11 @@ export default function CarouselSection() {
   }, [emblaApi]);
 
   return (
-    <section className="carousel" id="sec-horizontal" ref={sectionRef}>
+    <section className="carousel" id="sec-gallery" ref={sectionRef}>
       <SectionHead
-        num="06 — Horizontal Carousel"
-        title={<>A long way <em>home</em></>}
-        sub="A long, slow scroll — each scene gets the screen to itself before the next one arrives."
+        num="06 — The Gallery"
+        title={<>Ordinary mornings at <em>extraordinary</em> addresses</>}
+        sub="A long, slow scroll — places you visit before you buy into them, and keep visiting long after."
       />
       <div className="carousel-pin">
         <div className="carousel-viewport" ref={emblaRef}>

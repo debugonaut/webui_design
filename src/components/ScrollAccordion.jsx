@@ -2,28 +2,7 @@ import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "framer-motion";
 import SectionHead from "./SectionHead.jsx";
 import { scrollToSection } from "../lenis.js";
-import { IMAGES } from "../images.js";
-
-const ITEMS = [
-  {
-    n: "01",
-    title: "The Spark",
-    img: IMAGES.story1,
-    body: "It begins with a single idea — a photo, a place, a reason to move. Everything that follows is a response to that first impulse.",
-  },
-  {
-    n: "02",
-    title: "The Journey",
-    img: IMAGES.story2,
-    body: "Hours become days. The road turns, the weather changes the light, and every frame is a negotiation with the moment.",
-  },
-  {
-    n: "03",
-    title: "The Arrival",
-    img: IMAGES.story3,
-    body: "You reach the place you were chasing, only to find it was never the destination — it was the way the light moved the whole way there.",
-  },
-];
+import { COMMITMENTS } from "../data.js";
 
 export default function ScrollAccordion() {
   const [active, setActive] = useState(0);
@@ -46,14 +25,14 @@ export default function ScrollAccordion() {
   }, []);
 
   return (
-    <section className="story" id="sec-story">
+    <section className="story" id="sec-standard">
       <SectionHead
-        num="04 — The Story"
-        title={<>A tale told in <em>expanding</em> chapters</>}
-        sub="Each chapter opens as it crosses the center of your screen — keep scrolling."
+        num="04 — The Aaroha Standard"
+        title={<>What we hold constant across every <em>destination</em></>}
+        sub="Five commitments that apply on a Tuesday just as much as the day you first visited — each chapter opens as it crosses the centre of your screen."
       />
       <div className="story-list">
-        {ITEMS.map((it, i) => {
+        {COMMITMENTS.map((it, i) => {
           const open = active === i;
           return (
             <div
@@ -68,10 +47,10 @@ export default function ScrollAccordion() {
                 aria-expanded={open}
                 onClick={() => {
                   setActive(i);
-                  scrollToSection("#sec-story");
+                  scrollToSection("#sec-standard");
                 }}
               >
-                <span className="story-n">{it.n}</span>
+                <span className="story-n">{it.num}</span>
                 <span className="story-t">{it.title}</span>
                 <span className="story-plus" aria-hidden="true">+</span>
               </button>
@@ -92,11 +71,11 @@ export default function ScrollAccordion() {
                         exit={{ scale: 1.02, opacity: 0 }}
                         transition={{ duration: 0.8, ease: [0.22, 1, 0.36, 1] }}
                       >
-                        <img src={it.img} alt={it.title} />
-                        <span className="story-fig-n">{it.n}</span>
+                        <img src={it.image} alt={it.title} />
+                        <span className="story-fig-n">{it.num} / V</span>
                       </motion.figure>
                       <div className="story-text">
-                        <p>{it.body}</p>
+                        <p>{it.description}</p>
                         <span className="story-read">Keep reading <i>↓</i></span>
                       </div>
                     </div>

@@ -1,13 +1,6 @@
 import { motion } from "framer-motion";
 import SectionHead from "./SectionHead.jsx";
-import { IMAGES, CAPTIONS } from "../images.js";
-
-const CARDS = [
-  { img: IMAGES.grid1, cap: CAPTIONS.grid1 },
-  { img: IMAGES.grid2, cap: CAPTIONS.grid2 },
-  { img: IMAGES.grid3, cap: CAPTIONS.grid3 },
-  { img: IMAGES.grid4, cap: CAPTIONS.grid4 },
-];
+import { GRID_CARDS } from "../images.js";
 
 const EASE = [0.22, 1, 0.36, 1];
 
@@ -16,11 +9,11 @@ export default function RevealGrid() {
     <section className="grid" id="sec-moments">
       <SectionHead
         num="07 — Still Moments"
-        title={<>Scenes that <em>settle</em> into view</>}
-        sub="Zoom-out reveals with spring physics, inspired by 21st.dev's Scroll Reveal Image."
+        title={<>Moments that <em>settle</em> into view</>}
+        sub="The banyan lawn, the water court, the buffer edge — the quiet details that make a destination."
       />
       <div className="grid-in">
-        {CARDS.map((c, i) => {
+        {GRID_CARDS.map((c, i) => {
           const offset = i % 2 === 1 ? 70 : 0;
           return (
             <motion.figure

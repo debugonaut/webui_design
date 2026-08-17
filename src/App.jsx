@@ -1,4 +1,4 @@
-import { lazy, Suspense, useEffect } from "react";
+import { useEffect } from "react";
 import Lenis from "lenis";
 import { MotionConfig } from "framer-motion";
 import Hero from "./components/Hero.jsx";
@@ -15,10 +15,6 @@ import ProgressBar from "./components/ProgressBar.jsx";
 import SectionIndex from "./components/SectionIndex.jsx";
 import CardNav from "./components/CardNav.jsx";
 import { setLenis } from "./lenis.js";
-
-// The 3D lanyard pulls in three.js — load it on demand so the main bundle
-// stays lean.
-const LanyardSection = lazy(() => import("./components/LanyardSection.jsx"));
 
 export default function App() {
   useEffect(() => {
@@ -54,9 +50,6 @@ export default function App() {
         <DeckShuffle />
         <CarouselSection />
         <RevealGrid />
-        <Suspense fallback={null}>
-          <LanyardSection />
-        </Suspense>
         <FieldNotes />
         <Footer />
       </main>

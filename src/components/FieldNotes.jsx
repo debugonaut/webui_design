@@ -12,7 +12,7 @@ import SectionHead from "./SectionHead.jsx";
 import { IMAGES } from "../images.js";
 import { startScroll, stopScroll } from "../lenis.js";
 
-/* Field Notes — Apple-style expandable cards.
+/* Ownership — Apple-style expandable cards.
    Each tile is a 3D-tilting card (perspective + spring rotateX/rotateY with a
    pointer-tracking glare). Clicking one morphs it (shared layoutId) into a
    centered detail panel — siblings recede, content staggers in — and the panel
@@ -20,59 +20,63 @@ import { startScroll, stopScroll } from "../lenis.js";
 
 const NOTES = [
   {
-    id: "alpine",
+    id: "freehold",
     n: "01",
-    title: "Alpine",
-    tagline: "Above the treeline",
-    img: IMAGES.fnAlpine,
-    img2: IMAGES.deck5,
-    body: "The route begins in blue hour — switchbacks under bare rock, snowfields catching the first light. By noon you're above the clouds, measuring the day in ridgelines.",
+    edition: "Ownership",
+    title: "Freehold, clear title",
+    tagline: "single-window registration",
+    img: IMAGES.fn1,
+    img2: IMAGES.fnBack1,
+    body: "Every parcel at Aaroha is sold freehold with clear title and single-window registration — the paperwork for buying land should never require interpretation.",
     stats: [
-      ["Routes", "48"],
-      ["Ascent", "12,400 m"],
-      ["Days", "21"],
+      ["Title", "Freehold"],
+      ["Registration", "Single-window"],
+      ["Paperwork", "One page"],
     ],
   },
   {
-    id: "coast",
+    id: "rera",
     n: "02",
-    title: "Coast",
-    tagline: "Salt & stone",
-    img: IMAGES.fnCoast,
-    img2: IMAGES.grid4,
-    body: "Cliffs meet tide pools where the wind never settles. The light moves fast here — one frame of gold, the next of slate — so the camera lives in the hand, not the bag.",
+    edition: "Ownership",
+    title: "RERA-registered",
+    tagline: "where applicable",
+    img: IMAGES.fn2,
+    img2: IMAGES.fnBack2,
+    body: "Registered where the law applies, with quarterly build updates sent straight to owners — progress you can verify, not promises you have to take on faith.",
     stats: [
-      ["Kilometres", "310"],
-      ["Lighthouses", "9"],
-      ["Sunsets", "17"],
+      ["RERA", "Registered"],
+      ["Updates", "Quarterly"],
+      ["Docs", "One window"],
     ],
   },
   {
-    id: "forest",
+    id: "management",
     n: "03",
-    title: "Forest",
-    tagline: "Old growth",
-    img: IMAGES.fnForest,
-    img2: IMAGES.story2,
-    body: "A canopy that filters the sun to a green half-light. The stillness does the work — every photograph here is just a record of the quiet that already existed.",
+    edition: "Ownership",
+    title: "Optional management",
+    tagline: "rental, orchard & hospitality yield",
+    img: IMAGES.fn3,
+    img2: IMAGES.fnBack3,
+    body: "Keep the land yourself, or hand it to the Aaroha teams — rental, orchard and hospitality yield managed to the same standard as the destinations themselves.",
     stats: [
-      ["Trails", "26"],
-      ["Oldest tree", "480 yrs"],
-      ["Moss", "Always"],
+      ["Rental", "Optional"],
+      ["Orchard", "Managed"],
+      ["Yield", "Hospitality"],
     ],
   },
   {
-    id: "desert",
+    id: "resale",
     n: "04",
-    title: "Desert",
-    tagline: "Quiet dunes",
-    img: IMAGES.fnDesert,
-    img2: IMAGES.deck2,
-    body: "No landmarks, only directions. The dunes reshape themselves overnight, so the same walk is never twice the same photograph — which is exactly the point of returning.",
+    edition: "Ownership",
+    title: "Resale assistance",
+    tagline: "through the owner registry",
+    img: IMAGES.fn4,
+    img2: IMAGES.fnBack4,
+    body: "Owners sell through the Aaroha owner registry — structured resale assistance, no third-party brokers, and first word on the seventh destination.",
     stats: [
-      ["Sand", "40 km"],
-      ["Stars", "2,800"],
-      ["Silence", "100%"],
+      ["Registry", "Owners only"],
+      ["Resale", "Structured"],
+      ["Seventh", "First word"],
     ],
   },
 ];
@@ -142,7 +146,7 @@ function NoteTile({ note, isOpen, onOpen }) {
         <img src={note.img} alt={note.title} loading="lazy" />
         <div className="fn-tile-veil" />
         <div className="fn-tile-meta">
-          <span className="fn-edition">Edition {note.n}</span>
+          <span className="fn-edition">{note.edition} {note.n}</span>
           <h3>{note.title}</h3>
           <p>{note.tagline}</p>
         </div>
@@ -243,7 +247,7 @@ function NoteOverlay({ note, onClose }) {
                   <img src={note.img} alt={note.title} />
                   <div className="fn-panel-hero-veil" />
                   <div className="fn-panel-hero-meta">
-                    <span className="fn-edition">Edition {note.n}</span>
+                    <span className="fn-edition">{note.edition} {note.n}</span>
                     <h3>{note.title}</h3>
                     <p>{note.tagline}</p>
                   </div>
@@ -314,11 +318,11 @@ export default function FieldNotes() {
   }, [openId]);
 
   return (
-    <section className="fn-sec" id="sec-notes">
+    <section className="fn-sec" id="sec-ownership">
       <SectionHead
-        num="09 — Field Notes"
-        title={<>Four editions, one <em>camera bag</em></>}
-        sub="Tilt the cards. Open one — it becomes the story. Hover the photo to zoom in, click it to see the other side."
+        num="08 — Ownership, written plainly"
+        title={<>Ownership, <em>documented plainly</em></>}
+        sub="Clear title, RERA registration, single-window documentation and a payment schedule that fits on one page. Tilt the cards — open one to read it in full."
       />
       <div className={"fn-grid" + (openId ? " is-locked" : "")}>
         {NOTES.map((note) => (

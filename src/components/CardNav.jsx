@@ -5,7 +5,7 @@ import ThemeToggle from "./ThemeToggle.jsx";
 
 /* CardNav — a port of the React Bits "CardNav" (reactbits.dev/components/card-nav),
    rebuilt on framer-motion instead of GSAP to match this project's stack.
-   A floating pill nav: hamburger on the left, wordmark center, CTA on the right.
+   A floating pill nav: hamburger on the left, theme toggle + CTA on the right.
    Opening it expands the pill and deals out three colored cards whose links
    Lenis-scroll to the page's chapters. */
 
@@ -13,28 +13,27 @@ const ease = [0.22, 1, 0.36, 1]; // close to the original power3.out
 
 const NAV_CARDS = [
   {
-    label: "Chapters",
+    label: "Philosophy",
     links: [
-      { label: "Stacks", target: "#sec-stack" },
-      { label: "Depth", target: "#sec-scene" },
-      { label: "Story", target: "#sec-story" },
-      { label: "Carousel", target: "#sec-horizontal" },
+      { label: "The Philosophy", target: "#sec-philosophy" },
+      { label: "The Standard", target: "#sec-standard" },
+      { label: "Ownership", target: "#sec-ownership" },
     ],
   },
   {
-    label: "Showcase",
+    label: "Collection",
     links: [
-      { label: "Deck", target: "#sec-deck" },
+      { label: "Now Selling", target: "#sec-selling" },
+      { label: "The Collection", target: "#sec-collection" },
+      { label: "Gallery", target: "#sec-gallery" },
       { label: "Moments", target: "#sec-moments" },
-      { label: "Lanyard", target: "#sec-lanyard" },
-      { label: "Field Notes", target: "#sec-notes" },
     ],
   },
   {
-    label: "Contact",
+    label: "Investment",
     links: [
-      { label: "Field Notes", target: "#sec-notes" },
-      { label: "Let's Talk", target: "#sec-footer" },
+      { label: "The Investment Note", target: "#sec-investment" },
+      { label: "Owner Registry", target: "#sec-contact" },
     ],
   },
 ];
@@ -103,9 +102,9 @@ export default function CardNav() {
             <button
               type="button"
               className="card-nav-cta-button"
-              onClick={() => go("#sec-footer")}
+              onClick={() => go("#sec-contact")}
             >
-              Let&apos;s Talk
+              Site Visit
             </button>
           </div>
         </div>
